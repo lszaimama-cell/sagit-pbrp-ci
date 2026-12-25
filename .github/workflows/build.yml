@@ -118,15 +118,13 @@ jobs:
             git -C bootable/recovery apply "$p"
           done
 
-      - name: Apply splash logo + accent (same as TWRP repo)
+      - name: Apply custom boot logo (keep PBRP splash layout)
         run: |
           cd "$HOME/twrp"
           SRC="$GITHUB_WORKSPACE/src/sagit-twrp-ci"
-          mkdir -p bootable/recovery/gui/theme/portrait_hdpi/images bootable/recovery/gui/theme/common/fonts
+          # Keep PBRP's own splash.xml / fonts / layout, only swap the logo image
           cp "$SRC/splash/splashlogo.png" bootable/recovery/gui/theme/portrait_hdpi/images/splashlogo.png
-          cp "$SRC/splash/splash.xml" bootable/recovery/gui/theme/portrait_hdpi/splash.xml
-          cp "$GITHUB_WORKSPACE/assets/splashteamwin.png" bootable/recovery/gui/theme/portrait_hdpi/images/splashteamwin.png
-          cp "$GITHUB_WORKSPACE/assets/RobotoCondensed-Regular.ttf" bootable/recovery/gui/theme/common/fonts/RobotoCondensed-Regular.ttf
+          cp "$SRC/splash/splashlogo.png" bootable/recovery/gui/theme/portrait_hdpi/images/splashteamwin.png
 
       - name: Build recoveryimage
         run: |

@@ -1,19 +1,23 @@
 diff --git a/gui/theme/portrait_hdpi/ui.xml b/gui/theme/portrait_hdpi/ui.xml
-index aae11fd..8d6caa0 100644
+index aae11fd..4f30da2 100644
 --- a/gui/theme/portrait_hdpi/ui.xml
 +++ b/gui/theme/portrait_hdpi/ui.xml
-@@ -409,9 +409,9 @@
+@@ -409,11 +409,11 @@
  		<variable name="background_color2" value="#111112"/>
  		<variable name="theme_color" value="#010100"/>
  		<variable name="front_color" value="#010100"/>
 -		<variable name="accent_color" value="#7F000000"/>
-+		<variable name="accent_color" value="#72A1BF"/>
- 	    <variable name="accent_color2" value="#555555"/>
+-	    <variable name="accent_color2" value="#555555"/>
 -		<variable name="accent_color_semitransparent" value="#0090CA30"/>
++		<variable name="accent_color" value="#72A1BF"/>
++	    <variable name="accent_color2" value="#72A1BF"/>
 +		<variable name="accent_color_semitransparent" value="#72A1BF30"/>
  		<variable name="text_color" value="#FFFFFF"/>
- 		<variable name="sub_header_color" value="#A3A3A3" />
+-		<variable name="sub_header_color" value="#A3A3A3" />
++		<variable name="sub_header_color" value="#E6EEF2" />
  		<variable name="text_main_button_color" value="#FFFFFF"/>
+ 		<variable name="text_button_color" value="#000000"/>
+ 		<variable name="text_success_color" value="#76FF03"/>
 @@ -427,7 +427,7 @@
  		<variable name="semi_transparent" value="#00000099"/>
  		<variable name="warning" value="#F8F8A0"/>
@@ -23,7 +27,67 @@ index aae11fd..8d6caa0 100644
  		<variable name="process" value="#00CC44"/>
  		<variable name="fileselector_linecolor" value="#000000"/>
  		<variable name="fileselector_linecolor2" value="#FFFFFF"/>
-@@ -1587,7 +1587,7 @@
+@@ -494,6 +494,9 @@
+ 	<templates>
+ 		<template name="page">
+ 			<background color="%background_color%"/>
++			<fill color="%accent_color%">
++				<placement x="0" y="0" w="%screen_width%" h="%header_height%"/>
++			</fill>
+ 			<image>
+ 				<condition var1="tw_busy" var2="1"/>
+ 				<image resource="logo"/>
+@@ -609,6 +612,9 @@
+ 		</template>
+ 		<template name="page_without_navbar">
+ 			<background color="%background_color%"/>
++			<fill color="%accent_color%">
++				<placement x="0" y="0" w="%screen_width%" h="%header_height%"/>
++			</fill>
+ 			<image>
+ 				<condition var1="tw_busy" var2="1"/>
+ 				<image resource="logo"/>
+@@ -726,6 +732,9 @@
+ 		</template>
+ 		<template name="page_without_console_navbar">
+ 			<background color="%background_color%"/>
++			<fill color="%accent_color%">
++				<placement x="0" y="0" w="%screen_width%" h="%header_height%"/>
++			</fill>
+ 			<image>
+ 				<condition var1="tw_busy" var2="1"/>
+ 				<image resource="logo"/>
+@@ -806,6 +815,9 @@
+ 		</template>
+ 		<template name="page_without_logo">
+ 			<background color="%background_color%"/>
++			<fill color="%accent_color%">
++				<placement x="0" y="0" w="%screen_width%" h="%header_height%"/>
++			</fill>
+ 			<fill color="%text_fail_color%">
+ 				<condition var1="tw_simulate_actions" var2="1"/>
+ 				<placement x="0" y="0" w="%screen_width%" h="%status_height%"/>
+@@ -909,6 +921,9 @@
+ 		</template>
+ 		<template name="page_terminal">
+ 			<background color="%background_color%"/>
++			<fill color="%accent_color%">
++				<placement x="0" y="0" w="%screen_width%" h="%header_height%"/>
++			</fill>
+ 			<fill color="%background_color%">
+ 				<condition var1="tw_simulate_actions" var2="0"/>
+ 				<placement x="0" y="0" w="%screen_width%" h="%status_height%"/>
+@@ -977,6 +992,9 @@
+ 		</template>
+ 		<template name="about">
+ 			<background color="%theme_color%"/>
++			<fill color="%accent_color%">
++				<placement x="0" y="0" w="%screen_width%" h="%header_height%"/>
++			</fill>
+ 			<fill color="%theme_color%">
+ 				<placement x="3" y="3" w="1074" h="1757"/>
+ 			</fill>
+@@ -1587,7 +1605,7 @@
  				<keylabel key="0:k:103" text="^" resource="kb_arrow_up"/>
  				<keylabel key="0:k:106" text="&gt;" resource="kb_arrow_right"/>
  				<highlight color="%highlight_color%"/>
