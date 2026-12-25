@@ -1,40 +1,64 @@
 diff --git a/gui/theme/common/languages/zh_CN.xml b/gui/theme/common/languages/zh_CN.xml
-index 9ca5117..d0aa13a 100644
+index 9ca5117..4297394 100644
 --- a/gui/theme/common/languages/zh_CN.xml
 +++ b/gui/theme/common/languages/zh_CN.xml
-@@ -33,24 +33,24 @@
- 		<resource name="font_roboto" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+@@ -6,31 +6,31 @@
+ 
+ 	<resources>
+ 		<!-- Font overrides - only change these if your language requires special characters -->
+-		<resource name="font_l" type="fontoverride" filename="DroidSansFallback.ttf" scale="100" />
+-		<resource name="font_m" type="fontoverride" filename="DroidSansFallback.ttf" scale="100" />
+-		<resource name="font_s" type="fontoverride" filename="DroidSansFallback.ttf" scale="100" />
+-		<resource name="fixed" type="fontoverride" filename="DroidSansFallback.ttf" scale="100" />
+-		<resource name="font_n" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="font_o" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="font_s" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="font_xl" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="font_xxl" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="fixed" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="font_pb" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="font_pb_small" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="font_pb_tools" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="font_exl" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="font_l" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="cons" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="font_about" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="font_install_subheader" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="font_install_option" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="font_m" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="font_card" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="font_sub_header" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="font_slider" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="font_roboto_m" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
+-		<resource name="font_roboto" type="fontoverride" filename="DroidSansFallback.ttf" scale="100"/>
++		<resource name="font_l" type="fontoverride" filename="DroidSansFallback.ttf" scale="90" />
++		<resource name="font_m" type="fontoverride" filename="DroidSansFallback.ttf" scale="90" />
++		<resource name="font_s" type="fontoverride" filename="DroidSansFallback.ttf" scale="90" />
++		<resource name="fixed" type="fontoverride" filename="DroidSansFallback.ttf" scale="90" />
++		<resource name="font_n" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="font_o" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="font_s" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="font_xl" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="font_xxl" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="fixed" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="font_pb" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="font_pb_small" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="font_pb_tools" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="font_exl" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="font_l" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="cons" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="font_about" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="font_install_subheader" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="font_install_option" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="font_m" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="font_card" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="font_sub_header" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="font_slider" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="font_roboto_m" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
++		<resource name="font_roboto" type="fontoverride" filename="DroidSansFallback.ttf" scale="90"/>
  
  		<!-- Partition display names -->
--		<string name="system">System</string>
-+		<string name="system">系统</string>
- 		<string name="system_image">System 镜像</string>
--		<string name="vendor">Vendor</string>
-+		<string name="vendor">厂商</string>
- 		<string name="vendor_image">Vendor 镜像</string>
--		<string name="boot">Boot</string>
-+		<string name="boot">启动</string>
- 		<string name="recovery">Recovery</string>
--		<string name="cache">Cache</string>
--		<string name="data">Data</string>
-+		<string name="cache">缓存</string>
-+		<string name="data">数据</string>
- 		<string name="data_backup">Data（不包含存储）</string>
- 		<string name="sdcard">SDCard</string>
- 		<string name="internal">内置存储</string>
- 		<string name="microsd">SD 卡</string>
- 		<string name="usbotg">外置 U 盘</string>
--		<string name="android_secure">Android Secure</string>
--		<string name="dalvik">Dalvik / ART Cache</string>
-+		<string name="android_secure">Android 安全区</string>
-+		<string name="dalvik">Dalvik / ART 缓存</string>
- 		<!-- This is a rarely used partition on a Micro SD card for a very old app2sd system -->
- 		<string name="sdext">SD-EXT</string>
--		<string name="adopted_data">Adopted Data</string>
-+		<string name="adopted_data">已采纳的存储数据</string>
- 		<string name="adopted_storage">Adopted 存储</string>
- 		<string name="autostorage">存储</string>
- 
+ 		<string name="system">System</string>
 @@ -91,7 +91,7 @@
  		<string name="install_select_file_hdr">选择文件</string>
  		<string name="file_selector_folders_hdr">目录</string>

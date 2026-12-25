@@ -1,0 +1,295 @@
+diff --git a/gui/theme/common/portrait.xml b/gui/theme/common/portrait.xml
+index 46749fe..27f35bb 100644
+--- a/gui/theme/common/portrait.xml
++++ b/gui/theme/common/portrait.xml
+@@ -144,6 +144,11 @@
+ 			<image resource="main_button_back2"/>
+ 		</style>
+ 
++		<style name="main_button_dock">
++			<highlight color="%highlight_color_subbutton%"/>
++			<image resource="main_button_back2_dual"/>
++		</style>
++
+ 		<style name="main_button_specials_icon">
+ 			<highlight color="%highlight_color%"/>
+ 			<font resource="font_pb" color="%text_button_color%"/>
+@@ -440,55 +445,60 @@
+ 			</button>
+ 			
+ 			<!--specialdetails-->
+-			<image>
+-				<image resource="main_button_special"/>
+-				<placement x="%main2_button_special_x%" y="%row19_y%"/>
+-			</image>
+-
+-			<text style="text_pb">
+-				<placement x="%main2_text_pb_x%" y="%row19_y%"/>
+-				<text>{@pbrpspecial_btn=PBRP Special}</text>
+-			</text>
+-
+-			<text style="text_header">
+-				<placement x="%main2_text_header_x%" y="%row20a_y%"/>
+-				<text>{@custom=Customize}</text>
+-			</text>
+-			
+-			<text style="text_header">
+-				<placement x="%main2_text_header_x%" y="%row21a_y%"/>
+-				<text>{@settings_txt=PitchBlack Recovery!}</text>
+-			</text>
+-
+-			<button style="main_button_back">
+-				<placement x="%col1_x_right%" y="%row18a_y%"/>
+-				<text>{@settings_btn=Settings}</text>
++			<button style="main_button_dock">
++				<condition var1="tw_busy" var2="0"/>
++				<placement x="41" y="1560" w="110" h="110"/>
++				<icon resource="main_button_settings"/>
+ 				<actions>
+ 					<action function="set">tw_back=main</action>
+ 					<action function="page">special_setting</action>
+ 				</actions>
+ 			</button>
+-
+-			<button style="main_button_back2">
+-				<placement x="%main2_button_back_2_x%" y="%row18a_y%" w="119" h="119"/>
++			<button style="main_button_dock">
++				<placement x="169" y="1560" w="110" h="110"/>
+ 				<icon resource="main_button_reboot"/>
+ 				<action function="page">reboot</action>
+ 			</button>
+-
+-			<button style="main_button_back2">
+-				<placement x="%col1_x_right%" y="%row21_y%" w="119" h="119"/>
+-				<icon resource="main_button_specials_info" />
++			<button style="main_button_dock">
++				<placement x="297" y="1560" w="110" h="110"/>
++				<icon resource="main_button_specials_info"/>
+ 				<action function="page">about</action>
+ 			</button>
+-
+-			<button style="main_button_back">
+-				<placement x="%margin_button%" y="%row21_y%"/>
+-				<text>{@tools1=Tools}</text>
++			<button style="main_button_dock">
++				<condition var1="tw_busy" var2="0"/>
++				<placement x="425" y="1560" w="110" h="110"/>
++				<icon resource="main_button_special"/>
+ 				<actions>
+ 					<action function="set">tw_back=main2</action>
+ 					<action function="page">tools</action>
+ 				</actions>
+ 			</button>
++			<button style="main_button_dock">
++				<condition var1="tw_busy" var2="0"/>
++				<placement x="553" y="1560" w="110" h="110"/>
++				<icon resource="console"/>
++				<action function="overlay">slideout</action>
++			</button>
++			<button style="main_button_dock">
++				<placement x="681" y="1560" w="110" h="110"/>
++				<icon resource="flash"/>
++				<action function="flashlight"/>
++			</button>
++			<button style="main_button_dock">
++				<condition var1="tw_busy" var2="0"/>
++				<placement x="809" y="1560" w="110" h="110"/>
++				<icon resource="brush"/>
++				<actions>
++					<action function="set">tw_back=main</action>
++					<action function="page">customizations</action>
++				</actions>
++			</button>
++			<button style="main_button_dock">
++				<condition var1="tw_busy" var2="0"/>
++				<placement x="937" y="1560" w="110" h="110"/>
++				<icon resource="terminal"/>
++				<action function="page">terminalcommand</action>
++			</button>
+ 			<!--END-->
+ 
+ 			<!-- Button's Description-->
+diff --git a/gui/theme/portrait_hdpi/ui.xml b/gui/theme/portrait_hdpi/ui.xml
+index aae11fd..ba9bfbe 100644
+--- a/gui/theme/portrait_hdpi/ui.xml
++++ b/gui/theme/portrait_hdpi/ui.xml
+@@ -128,6 +128,8 @@
+ 		<image name="main_button_special" filename="main_button_special" retainaspect="1"/>
+ 		<image name="main_button_back" filename="main_button_back" retainaspect="1"/>
+ 		<image name="main_button_back2" filename="main_button_back2" retainaspect="1"/>
++		<image name="main_button_back2_dual" filename="main_button_back2_dual" retainaspect="1"/>
++		<image name="terminal" filename="terminal" retainaspect="1"/>
+ 		<image name="main_button_themes" filename="main_button_themes" retainaspect="1"/>
+ 		<image name="button_torch_on" filename="button_torch_on" retainaspect="1"/>
+ 		<image name="button_torch_off" filename="button_torch_off" retainaspect="1"/>
+@@ -409,29 +411,30 @@
+ 		<variable name="background_color2" value="#111112"/>
+ 		<variable name="theme_color" value="#010100"/>
+ 		<variable name="front_color" value="#010100"/>
+-		<variable name="accent_color" value="#7F000000"/>
+-	    <variable name="accent_color2" value="#555555"/>
+-		<variable name="accent_color_semitransparent" value="#0090CA30"/>
++		<variable name="accent_color" value="#72A1BF"/>
++		<variable name="accent_color_dark" value="#4C7F9D"/>
++	    <variable name="accent_color2" value="#4C7F9D"/>
++		<variable name="accent_color_semitransparent" value="#72A1BF30"/>
+ 		<variable name="text_color" value="#FFFFFF"/>
+-		<variable name="sub_header_color" value="#A3A3A3" />
++		<variable name="sub_header_color" value="#E6EEF2" />
+ 		<variable name="text_main_button_color" value="#FFFFFF"/>
+ 		<variable name="text_button_color" value="#000000"/>
+ 		<variable name="text_success_color" value="#76FF03"/>
+ 		<variable name="text_fail_color" value="#FFFFFF"/>
+ 		<variable name="text_fail_selected" value="#FF0016"/>
+-		<variable name="highlight_color" value="#14141480"/>
+-		<variable name="highlight_color_subbutton" value="#19181880"/>
+-		<variable name="caps_highlight_color" value="#22222280"/>
++		<variable name="highlight_color" value="#4C7F9D80"/>
++		<variable name="highlight_color_subbutton" value="#4C7F9D80"/>
++		<variable name="caps_highlight_color" value="#4C7F9D80"/>
+ 		<variable name="transparent" value="#00000000"/>
+ 		<variable name="mid_transparent" value="#00000021"/>
+ 		<variable name="semi_transparent" value="#00000099"/>
+ 		<variable name="warning" value="#F8F8A0"/>
+ 		<variable name="error" value="#FF0101"/>
+-		<variable name="highlight" value="#0090CA"/>
++		<variable name="highlight" value="#72A1BF"/>
+ 		<variable name="process" value="#00CC44"/>
+ 		<variable name="fileselector_linecolor" value="#000000"/>
+ 		<variable name="fileselector_linecolor2" value="#FFFFFF"/>
+-		<variable name="fileselector_highlight_color" value="#555555"/>
++		<variable name="fileselector_highlight_color" value="#4C7F9D80"/>
+ 		<variable name="fileselector_separatorheight" value="2"/>
+ 		<variable name="fileselector_spacing" value="0"/>
+ 		<variable name="fileselector_install_height" value="1410"/>
+@@ -494,6 +497,12 @@
+ 	<templates>
+ 		<template name="page">
+ 			<background color="%background_color%"/>
++			<fill color="%accent_color%">
++				<placement x="0" y="0" w="%screen_width%" h="%status_height%"/>
++			</fill>
++			<fill color="%accent_color_dark%">
++				<placement x="0" y="%status_height%" w="%screen_width%" h="8"/>
++			</fill>
+ 			<image>
+ 				<condition var1="tw_busy" var2="1"/>
+ 				<image resource="logo"/>
+@@ -609,6 +618,12 @@
+ 		</template>
+ 		<template name="page_without_navbar">
+ 			<background color="%background_color%"/>
++			<fill color="%accent_color_dark%">
++				<placement x="0" y="0" w="%screen_width%" h="%header_height%"/>
++			</fill>
++			<fill color="%accent_color%">
++				<placement x="0" y="0" w="%screen_width%" h="100"/>
++			</fill>
+ 			<image>
+ 				<condition var1="tw_busy" var2="1"/>
+ 				<image resource="logo"/>
+@@ -666,43 +681,6 @@
+ 				<placement x="%indent_right%" y="%row1_header_y%" placement="1"/>
+ 				<text>%tw_battery%</text>
+ 			</text>
+-			<button style="main_button_back">
+-			<placement x="751" y="%row24_y%"/>
+-				<highlight color="%highlight_color%"/>
+-				<font resource="font_l" color="%text_color%"/>
+-				<text>{@terminal_btn=Terminal}</text>
+-				<condition var1="tw_busy" var2="0"/>
+-				<action function="page">terminalcommand</action>
+-			</button>
+-
+-			<button style="main_button_back2">
+-				<placement x="380" y="%row24_y%"/>
+-				<highlight color="%highlight_color%"/>
+-				<icon resource="flash"/>
+-				<actions>
+-				<action function="flashlight" />
+-				</actions>
+-			</button>
+-
+-			<button style="main_button_back2">
+-				<placement x="570" y="%row24_y%"/>
+-				<condition var1="tw_busy" var2="0"/>
+-				<icon resource="brush"/>
+-				<highlight color="%highlight_color%"/>
+-				<actions>
+-					<action function="set">tw_back=main</action>
+-					<action function="page">customizations</action>
+-				</actions>
+-			</button>
+-
+-			<button style="main_button_back">
+-				<placement x="%indent%" y="%row24_y%"/>
+-				<highlight color="%highlight_color%"/>
+-				<font resource="font_l" color="%text_color%"/>
+-				<text>{@console_btn=Console}</text>
+-				<condition var1="tw_busy" var2="0"/>
+-				<action function="overlay">slideout</action>
+-			</button>
+ 			<fill color="%background_color%">
+ 				<condition var1="tw_busy" var2="1"/>
+ 				<placement x="0" y="%navbar_y%" w="%screen_width%" h="%navbar_height%"/>
+@@ -726,6 +704,12 @@
+ 		</template>
+ 		<template name="page_without_console_navbar">
+ 			<background color="%background_color%"/>
++			<fill color="%accent_color%">
++				<placement x="0" y="0" w="%screen_width%" h="%status_height%"/>
++			</fill>
++			<fill color="%accent_color_dark%">
++				<placement x="0" y="%status_height%" w="%screen_width%" h="8"/>
++			</fill>
+ 			<image>
+ 				<condition var1="tw_busy" var2="1"/>
+ 				<image resource="logo"/>
+@@ -806,6 +790,12 @@
+ 		</template>
+ 		<template name="page_without_logo">
+ 			<background color="%background_color%"/>
++			<fill color="%accent_color%">
++				<placement x="0" y="0" w="%screen_width%" h="%status_height%"/>
++			</fill>
++			<fill color="%accent_color_dark%">
++				<placement x="0" y="%status_height%" w="%screen_width%" h="8"/>
++			</fill>
+ 			<fill color="%text_fail_color%">
+ 				<condition var1="tw_simulate_actions" var2="1"/>
+ 				<placement x="0" y="0" w="%screen_width%" h="%status_height%"/>
+@@ -909,6 +899,12 @@
+ 		</template>
+ 		<template name="page_terminal">
+ 			<background color="%background_color%"/>
++			<fill color="%accent_color%">
++				<placement x="0" y="0" w="%screen_width%" h="%status_height%"/>
++			</fill>
++			<fill color="%accent_color_dark%">
++				<placement x="0" y="%status_height%" w="%screen_width%" h="8"/>
++			</fill>
+ 			<fill color="%background_color%">
+ 				<condition var1="tw_simulate_actions" var2="0"/>
+ 				<placement x="0" y="0" w="%screen_width%" h="%status_height%"/>
+@@ -977,6 +973,12 @@
+ 		</template>
+ 		<template name="about">
+ 			<background color="%theme_color%"/>
++			<fill color="%accent_color%">
++				<placement x="0" y="0" w="%screen_width%" h="%status_height%"/>
++			</fill>
++			<fill color="%accent_color_dark%">
++				<placement x="0" y="%status_height%" w="%screen_width%" h="8"/>
++			</fill>
+ 			<fill color="%theme_color%">
+ 				<placement x="3" y="3" w="1074" h="1757"/>
+ 			</fill>
+@@ -1587,7 +1589,7 @@
+ 				<keylabel key="0:k:103" text="^" resource="kb_arrow_up"/>
+ 				<keylabel key="0:k:106" text="&gt;" resource="kb_arrow_right"/>
+ 				<highlight color="%highlight_color%"/>
+-				<ctrlhighlight color="#0090CA80"/>
++				<ctrlhighlight color="#72A1BF80"/>
+ 				<layout1>
+ 					<keysize height="96" width="154"/>
+ 					<row1 key01="155:k:29" key02="155:c:27" long02=":c:3" key03="154:c:9" key04="154:k:105" key05="154:k:108" key06="154:k:103" key07="154:k:106"/>

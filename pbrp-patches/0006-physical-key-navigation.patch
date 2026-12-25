@@ -1,0 +1,176 @@
+diff --git a/gui/objects.hpp b/gui/objects.hpp
+index 1151f9b..06f224a 100644
+--- a/gui/objects.hpp
++++ b/gui/objects.hpp
+@@ -105,6 +105,9 @@ public:
+ 	//  Return 0 on success (and consume key), >0 to pass key to next handler, and <0 on error
+ 	virtual int NotifyKey(int key __unused, bool down __unused) { return 1; }
+ 
++	// IsFocusable - True if the object can receive focus from hardware key navigation
++	virtual bool IsFocusable(void) { return false; }
++
+ 	virtual int GetActionPos(int& x, int& y, int& w, int& h) { x = mActionX; y = mActionY; w = mActionW; h = mActionH; return 0; }
+ 
+ 	//  Return 0 on success, <0 on error
+@@ -415,6 +418,9 @@ public:
+ 	//  Return 0 on success, >0 to ignore remainder of touch, and <0 on error
+ 	virtual int NotifyTouch(TOUCH_STATE state, int x, int y);
+ 
++	// IsFocusable - Hardware key navigation focus support
++	virtual bool IsFocusable(void) { return isConditionTrue() && mActionW > 0 && mActionH > 0; }
++
+ protected:
+ 	GUIImage* mButtonImg;
+ 	ImageResource* mButtonIcon;
+diff --git a/gui/pages.cpp b/gui/pages.cpp
+index 13c216b..66b2067 100644
+--- a/gui/pages.cpp
++++ b/gui/pages.cpp
+@@ -33,6 +33,7 @@
+ #include <unistd.h>
+ #include <stdlib.h>
+ #include <dirent.h>
++#include <linux/input.h>
+ #include "../twrp-functions.hpp"
+ #include "../partitions.hpp"
+ 
+@@ -299,6 +300,7 @@ int ActionObject::SetActionPos(int x, int y, int w, int h)
+ Page::Page(xml_node<>* page, std::vector<xml_node<>*> *templates)
+ {
+ 	mTouchStart = NULL;
++	mFocusAction = NULL;
+ 
+ 	// We can memset the whole structure, because the alpha channel is ignored
+ 	memset(&mBackground, 0, sizeof(COLOR));
+@@ -548,6 +550,20 @@ int Page::Render(void)
+ 		if ((*iter)->Render())
+ 			LOGERR("A render request has failed.\n");
+ 	}
++	// Hardware key navigation: draw a focus border around the focused button
++	if (mFocusAction != NULL)
++	{
++		int x, y, w, h;
++		mFocusAction->GetActionPos(x, y, w, h);
++		if (w > 0 && h > 0)
++		{
++			gr_color(0x72, 0xA1, 0xBF, 255);
++			gr_fill(x, y, w, 5);
++			gr_fill(x, y + h - 5, w, 5);
++			gr_fill(x, y, 5, h);
++			gr_fill(x + w - 5, y, 5, h);
++		}
++	}
+ 	return 0;
+ }
+ 
+@@ -573,6 +589,13 @@ int Page::NotifyTouch(TOUCH_STATE state, int x, int y)
+ 	// By default, return 1 to ignore further touches if nobody is listening
+ 	int ret = 1;
+ 
++	// Clear hardware key focus when the user touches the screen
++	if (state == TOUCH_START && mFocusAction != NULL)
++	{
++		mFocusAction = NULL;
++		gui_forceRender();
++	}
++
+ 	// Don't try to handle a lack of handlers
+ 	if (mActions.size() == 0)
+ 		return ret;
+@@ -608,6 +631,31 @@ int Page::NotifyTouch(TOUCH_STATE state, int x, int y)
+ 
+ int Page::NotifyKey(int key, bool down)
+ {
++	// Hardware key navigation:
++	//   Volume Up / Volume Down - move the focus ring between buttons
++	//   Power / Enter           - activate the focused button
++	// Long presses (mime > 500) are left to the theme's hkey actions
++	// (for example hkey="power" reboot menu or hkey="volup" flashlight).
++	if (down && mime <= 500)
++	{
++		if (key == KEY_VOLUMEUP || key == KEY_VOLUMEDOWN)
++		{
++			if (MoveKeyFocus(key == KEY_VOLUMEUP ? -1 : 1))
++				return 0;
++		}
++		else if ((key == KEY_POWER || key == KEY_ENTER) && mFocusAction != NULL)
++		{
++			ActionObject* focus = mFocusAction;
++			mFocusAction = NULL;
++			int x, y, w, h;
++			focus->GetActionPos(x, y, w, h);
++			focus->NotifyTouch(TOUCH_START, x + w / 2, y + h / 2);
++			focus->NotifyTouch(TOUCH_RELEASE, x + w / 2, y + h / 2);
++			gui_forceRender();
++			return 0;
++		}
++	}
++
+ 	std::vector<ActionObject*>::reverse_iterator iter;
+ 
+ 	int ret = 1;
+@@ -625,6 +673,44 @@ int Page::NotifyKey(int key, bool down)
+ 	return ret;
+ }
+ 
++bool Page::MoveKeyFocus(int direction)
++{
++	int count = (int)mActions.size();
++	if (count == 0)
++		return false;
++	int idx = -1;
++	if (mFocusAction != NULL)
++	{
++		for (int i = 0; i < count; ++i)
++		{
++			if (mActions[i] == mFocusAction)
++			{
++				idx = i;
++				break;
++			}
++		}
++	}
++	for (int step = 0; step < count; ++step)
++	{
++		idx += direction;
++		if (idx < 0)
++			idx = count - 1;
++		else if (idx >= count)
++			idx = 0;
++		ActionObject* obj = mActions[idx];
++		if (obj == NULL || !obj->IsFocusable())
++			continue;
++		int x, y, w, h;
++		obj->GetActionPos(x, y, w, h);
++		if (w <= 0 || h <= 0 || x < 0 || y < 0 || x >= gr_fb_width() || y >= gr_fb_height())
++			continue;
++		mFocusAction = obj;
++		gui_forceRender();
++		return true;
++	}
++	return false;
++}
++
+ int Page::NotifyCharInput(int ch)
+ {
+ 	std::vector<InputObject*>::reverse_iterator iter;
+diff --git a/gui/pages.hpp b/gui/pages.hpp
+index a4e620b..03e7805 100644
+--- a/gui/pages.hpp
++++ b/gui/pages.hpp
+@@ -88,6 +88,7 @@ public:
+ 	virtual int Update(void);
+ 	virtual int NotifyTouch(TOUCH_STATE state, int x, int y);
+ 	virtual int NotifyKey(int key, bool down);
++	bool MoveKeyFocus(int direction);
+ 	virtual int NotifyCharInput(int ch);
+ 	virtual int SetKeyBoardFocus(int inFocus);
+ 	virtual int NotifyVarChange(std::string varName, std::string value);
+@@ -101,6 +102,7 @@ protected:
+ 	std::vector<InputObject*> mInputs;
+ 
+ 	ActionObject* mTouchStart;
++	ActionObject* mFocusAction;
+ 	COLOR mBackground;
+ 
+ protected:
