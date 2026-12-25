@@ -1,0 +1,13 @@
+diff --git a/variables.h b/variables.h
+index 3d43f81..efcdee0 100644
+--- a/variables.h
++++ b/variables.h
+@@ -25,7 +25,7 @@
+ #define TW_DEVICE_VERSION	   PB_BUILD
+ 
+ #define TW_MAIN_VERSION_STR       "3.7.1_12"
+-#define TW_VERSION_STR TW_MAIN_VERSION_STR PB_MAIN_BUILD
++#define TW_VERSION_STR TW_MAIN_VERSION_STR "-Rosemary"
+ 
+ #define TW_STORAGE_PATH             "/data/recovery/"
+ #define TW_USE_COMPRESSION_VAR      "tw_use_compression"
