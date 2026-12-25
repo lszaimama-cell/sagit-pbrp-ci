@@ -11,11 +11,11 @@ TWRP 3.7.1_12 / android-12.1），复用 [sagit-twrp-ci](https://github.com/lsza
   启动页底部署名由 `Design by @AlexBesida` 改成 `Design by Rosemary`
 - 双色调强调色：主色 `#72A1BF` + 副色 `#5A8FAE`
   - 主页顶部 256px 标题栏：0~100 用主色、100~256 用副色
-  - 主页 6 个大按钮也换成双色调背景（浅一点的深蓝灰 `#3A5F75` + `#5A8FAE` 描边）
+  - 主页 6 个大按钮也使用双色调副色 `#5A8FAE` 填充，无描边
   - 其它页面只保留顶部 72px 主色状态栏 + 8px 副色细线，不再盖住 power_logo / 标题栏
   - tabs、滚动条、列表高亮、按钮按下高亮、分隔线/光标/下划线都用这两个色调
 - 主页底部精简：去掉「PBRP 特色功能 / 自定义 / 自定义PBRP Rec」三行文字和原来两行文字按钮，
-  改为一行 8 个等距小图标（110×110，双色调圆角底）：设置、电源、关于、工具、控制台、
+  改为一行 8 个等距小图标（110×110，`#5A8FAE` 圆角底，无描边）：设置、电源、关于、工具、控制台、
   手电筒、自定义、终端
 - 简体中文：补全 `zh_CN.xml` 缺失的 220 条翻译；分区名（System / Vendor / Boot / Cache /
   Data / Recovery / Android Secure / Dalvik / SD-EXT / Adopted Data）保持英文不翻译；
