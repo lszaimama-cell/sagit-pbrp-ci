@@ -76,13 +76,11 @@ jobs:
           # PBRP product name must be pb_<codename> (PBRP's Android.mk does subst pb_,)
           cp device/xiaomi/sagit/twrp_sagit.mk device/xiaomi/sagit/pb_sagit.mk
           sed -i 's/^PRODUCT_NAME := twrp_sagit/PRODUCT_NAME := pb_sagit/' device/xiaomi/sagit/pb_sagit.mk
-          cat > device/xiaomi/sagit/AndroidProducts.mk <<'EOF'
-PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/pb_sagit.mk
-
-COMMON_LUNCH_CHOICES := \
-    pb_sagit-eng
-EOF
+          echo 'PRODUCT_MAKEFILES := \' > device/xiaomi/sagit/AndroidProducts.mk
+          echo '    $(LOCAL_DIR)/pb_sagit.mk' >> device/xiaomi/sagit/AndroidProducts.mk
+          echo '' >> device/xiaomi/sagit/AndroidProducts.mk
+          echo 'COMMON_LUNCH_CHOICES := \' >> device/xiaomi/sagit/AndroidProducts.mk
+          echo '    pb_sagit-eng' >> device/xiaomi/sagit/AndroidProducts.mk
 
           # Kernel + Android 17/16 fstab
           cp "$SRC/kernel/Image.gz-dtb" device/xiaomi/sagit/prebuilt/Image.gz-dtb
