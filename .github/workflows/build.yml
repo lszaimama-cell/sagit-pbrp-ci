@@ -1,0 +1,147 @@
+name: Build PBRP for sagit (Android 16/17 / Linux 4.19)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/build.yml"
+      - "pbrp-patches/**"
+      - "assets/**"
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 330
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: false
+          swap-storage: false
+
+      - name: Clone TWRP device tree assets (sagit-twrp-ci)
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/src"
+          git clone --depth 1 https://github.com/lszaimama-cell/sagit-twrp-ci.git "$GITHUB_WORKSPACE/src/sagit-twrp-ci"
+          test -s "$GITHUB_WORKSPACE/src/sagit-twrp-ci/kernel/Image.gz-dtb" || \
+            curl -sSL --retry 3 -o "$GITHUB_WORKSPACE/src/sagit-twrp-ci/kernel/Image.gz-dtb" \
+              "https://github.com/lszaimama-cell/sagit-twrp-ci/releases/download/kernel-4.19/Image.gz-dtb"
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          pkgs="git-core gnupg flex bison build-essential zip unzip curl wget \
+            zlib1g-dev libc6-dev-i386 libncurses5-dev lib32ncurses-dev \
+            x11proto-core-dev libx11-dev lib32z1-dev libgl1-mesa-dev \
+            libxml2-utils xsltproc fontconfig python3 python-is-python3 \
+            openjdk-11-jdk cpio rsync bc lz4 libssl-dev"
+          avail=""
+          for p in $pkgs; do
+            if apt-cache show "$p" >/dev/null 2>&1; then avail="$avail $p"; fi
+          done
+          sudo apt-get install -y --no-install-recommends $avail
+          git config --global user.name "sagit-ci"
+          git config --global user.email "sagit-ci@users.noreply.github.com"
+
+      - name: Install repo tool
+        run: |
+          mkdir -p "$HOME/bin"
+          curl -sSL https://storage.googleapis.com/git-repo-downloads/repo -o "$HOME/bin/repo"
+          chmod +x "$HOME/bin/repo"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Sync PBRP minimal manifest (android-12.1)
+        run: |
+          mkdir -p "$HOME/twrp"
+          cd "$HOME/twrp"
+          repo init -u https://github.com/PitchBlackRecoveryProject/manifest_pb.git -b android-12.1 --depth=1
+          repo sync -c -j"$(nproc)" --force-sync --no-clone-bundle --no-tags
+
+      - name: Add sagit device tree (PBRP product pb_sagit)
+        run: |
+          cd "$HOME/twrp"
+          SRC="$GITHUB_WORKSPACE/src/sagit-twrp-ci"
+          git clone --depth 1 -b android-12.1 \
+            https://github.com/xiaomi-msm8998-devs/twrp_device_xiaomi_sagit \
+            device/xiaomi/sagit
+
+          # PBRP product name must be pb_<codename> (PBRP's Android.mk does subst pb_,)
+          cp device/xiaomi/sagit/twrp_sagit.mk device/xiaomi/sagit/pb_sagit.mk
+          sed -i 's/^PRODUCT_NAME := twrp_sagit/PRODUCT_NAME := pb_sagit/' device/xiaomi/sagit/pb_sagit.mk
+          cat > device/xiaomi/sagit/AndroidProducts.mk <<'EOF'
+PRODUCT_MAKEFILES := \
+    $(LOCAL_DIR)/pb_sagit.mk
+
+COMMON_LUNCH_CHOICES := \
+    pb_sagit-eng
+EOF
+
+          # Kernel + Android 17/16 fstab
+          cp "$SRC/kernel/Image.gz-dtb" device/xiaomi/sagit/prebuilt/Image.gz-dtb
+          cp "$SRC/fstab/recovery.fstab" device/xiaomi/sagit/recovery/root/system/etc/recovery.fstab
+          cp "$SRC/fstab/twrp.fstab" device/xiaomi/sagit/recovery/root/system/etc/twrp.fstab
+          cp "$SRC/fstab-a16/recovery.fstab" device/xiaomi/sagit/recovery/root/system/etc/recovery-a16.fstab
+          cp "$SRC/fstab-a16/twrp.fstab" device/xiaomi/sagit/recovery/root/system/etc/twrp-a16.fstab
+
+          # 4.19 kernel cmdline bits used by the ROM (boot_devices / loop)
+          printf '\nBOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/1da4000.ufshc loop.max_part=7\n' \
+            >> device/xiaomi/sagit/BoardConfig.mk
+          sed -i 's/^TW_DEVICE_VERSION :=.*/TW_DEVICE_VERSION := Rosemary/' \
+            device/xiaomi/sagit/BoardConfig.mk
+          # Battery: 4.19 kernel exposes fuel gauge as /sys/class/power_supply/battery
+          printf '\nTW_USE_LEGACY_BATTERY_SERVICES := true\nTW_CUSTOM_BATTERY_PATH := /sys/class/power_supply/battery\n' \
+            >> device/xiaomi/sagit/BoardConfig.mk
+          printf '\nTW_DEFAULT_LANGUAGE := zh_CN\n' >> device/xiaomi/sagit/BoardConfig.mk
+
+      - name: Apply TWRP decryption patches (vold + common recovery)
+        run: |
+          cd "$HOME/twrp"
+          SRC="$GITHUB_WORKSPACE/src/sagit-twrp-ci/patches"
+          git -C system/vold apply "$SRC/0001-vold-fix-default-password-and-spblob-padding.patch"
+          git -C system/vold apply "$SRC/0004-vold-copy-keystore-wal-files.patch"
+          git -C system/vold apply "$SRC/0005-vold-reinstall-fscrypt-keys-idempotently.patch"
+          git -C system/vold apply "$SRC/0009-vold-cache-systemwide-keys.patch"
+          git -C bootable/recovery apply "$SRC/0003-recovery-reload-fscrypt-keys-on-data-mount.patch"
+          git -C bootable/recovery apply "$SRC/0008-recovery-speed-up-data-size.patch"
+
+      - name: Apply PBRP-specific patches
+        run: |
+          cd "$HOME/twrp"
+          for p in "$GITHUB_WORKSPACE"/pbrp-patches/*.patch; do
+            echo "applying $p"
+            git -C bootable/recovery apply "$p"
+          done
+
+      - name: Apply splash logo + accent (same as TWRP repo)
+        run: |
+          cd "$HOME/twrp"
+          SRC="$GITHUB_WORKSPACE/src/sagit-twrp-ci"
+          mkdir -p bootable/recovery/gui/theme/portrait_hdpi/images bootable/recovery/gui/theme/common/fonts
+          cp "$SRC/splash/splashlogo.png" bootable/recovery/gui/theme/portrait_hdpi/images/splashlogo.png
+          cp "$SRC/splash/splash.xml" bootable/recovery/gui/theme/portrait_hdpi/splash.xml
+          cp "$GITHUB_WORKSPACE/assets/splashteamwin.png" bootable/recovery/gui/theme/portrait_hdpi/images/splashteamwin.png
+          cp "$GITHUB_WORKSPACE/assets/RobotoCondensed-Regular.ttf" bootable/recovery/gui/theme/common/fonts/RobotoCondensed-Regular.ttf
+
+      - name: Build recoveryimage
+        run: |
+          cd "$HOME/twrp"
+          export ALLOW_MISSING_DEPENDENCIES=true
+          export LC_ALL=C
+          source build/envsetup.sh
+          lunch pb_sagit-eng
+          mka -j"$(nproc)" recoveryimage
+
+      - name: Upload recovery.img
+        uses: actions/upload-artifact@v4
+        with:
+          name: pbrp-sagit-android16-17-4.19
+          path: /home/runner/twrp/out/target/product/sagit/recovery.img
+          if-no-files-found: error
