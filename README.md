@@ -11,7 +11,7 @@ TWRP 3.7.1_12 / android-12.1），复用 [sagit-twrp-ci](https://github.com/lsza
   启动页底部署名由 `Design by @AlexBesida` 改成 `Design by Rosemary`
 - 双色调强调色：主色 `#72A1BF` + 副色 `#5A8FAE`
   - 主页顶部 256px 标题栏：0~100 用主色、100~256 用副色
-  - 主页 6 个大按钮也使用双色调副色 `#5A8FAE` 填充，无描边
+  - 主页 6 个大按钮、重启页选项按钮（main_button_half_height_new 样式）也使用双色调副色 `#5A8FAE` 填充，无描边
   - 其它页面只保留顶部 72px 主色状态栏 + 8px 副色细线，不再盖住 power_logo / 标题栏
   - tabs、滚动条、列表高亮、按钮按下高亮、分隔线/光标/下划线都用这两个色调
 - 主页底部精简：去掉「PBRP 特色功能 / 自定义 / 自定义PBRP Rec」三行文字和原来两行文字按钮，

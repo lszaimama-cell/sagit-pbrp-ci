@@ -1,5 +1,5 @@
 diff --git a/gui/theme/common/portrait.xml b/gui/theme/common/portrait.xml
-index 46749fe..bf04d2b 100644
+index 46749fe..dc0cfb5 100644
 --- a/gui/theme/common/portrait.xml
 +++ b/gui/theme/common/portrait.xml
 @@ -111,6 +111,12 @@
@@ -27,6 +27,15 @@ index 46749fe..bf04d2b 100644
  		<style name="main_button_specials_icon">
  			<highlight color="%highlight_color%"/>
  			<font resource="font_pb" color="%text_button_color%"/>
+@@ -193,7 +204,7 @@
+ 		<style name="main_button_half_height_new">
+ 			<highlight color="%highlight_color%"/>
+ 			<font resource="font_card" color="%text_main_button_color%"/>
+-			<image resource="main_button_half_height_new"/>
++			<image resource="main_button_half_height_dual"/>
+ 		</style>
+ 
+ 		<style name="main_button_half_height_full">
 @@ -393,7 +404,7 @@
  				<action function="page">settings</action>
  			</button>
@@ -173,20 +182,21 @@ index 46749fe..bf04d2b 100644
  
  			<!-- Button's Description-->
 diff --git a/gui/theme/portrait_hdpi/ui.xml b/gui/theme/portrait_hdpi/ui.xml
-index aae11fd..68be7a7 100644
+index aae11fd..a3be089 100644
 --- a/gui/theme/portrait_hdpi/ui.xml
 +++ b/gui/theme/portrait_hdpi/ui.xml
-@@ -128,6 +128,9 @@
+@@ -128,6 +128,10 @@
  		<image name="main_button_special" filename="main_button_special" retainaspect="1"/>
  		<image name="main_button_back" filename="main_button_back" retainaspect="1"/>
  		<image name="main_button_back2" filename="main_button_back2" retainaspect="1"/>
 +		<image name="main_button_back2_dual" filename="main_button_back2_dual" retainaspect="1"/>
 +		<image name="main_button_black_dual" filename="main_button_black_dual" retainaspect="1"/>
++		<image name="main_button_half_height_dual" filename="main_button_half_height_dual" retainaspect="1"/>
 +		<image name="terminal" filename="terminal" retainaspect="1"/>
  		<image name="main_button_themes" filename="main_button_themes" retainaspect="1"/>
  		<image name="button_torch_on" filename="button_torch_on" retainaspect="1"/>
  		<image name="button_torch_off" filename="button_torch_off" retainaspect="1"/>
-@@ -409,29 +412,30 @@
+@@ -409,29 +413,30 @@
  		<variable name="background_color2" value="#111112"/>
  		<variable name="theme_color" value="#010100"/>
  		<variable name="front_color" value="#010100"/>
@@ -226,7 +236,7 @@ index aae11fd..68be7a7 100644
  		<variable name="fileselector_separatorheight" value="2"/>
  		<variable name="fileselector_spacing" value="0"/>
  		<variable name="fileselector_install_height" value="1410"/>
-@@ -494,6 +498,12 @@
+@@ -494,6 +499,12 @@
  	<templates>
  		<template name="page">
  			<background color="%background_color%"/>
@@ -239,7 +249,7 @@ index aae11fd..68be7a7 100644
  			<image>
  				<condition var1="tw_busy" var2="1"/>
  				<image resource="logo"/>
-@@ -609,6 +619,12 @@
+@@ -609,6 +620,12 @@
  		</template>
  		<template name="page_without_navbar">
  			<background color="%background_color%"/>
@@ -252,7 +262,7 @@ index aae11fd..68be7a7 100644
  			<image>
  				<condition var1="tw_busy" var2="1"/>
  				<image resource="logo"/>
-@@ -666,43 +682,6 @@
+@@ -666,43 +683,6 @@
  				<placement x="%indent_right%" y="%row1_header_y%" placement="1"/>
  				<text>%tw_battery%</text>
  			</text>
@@ -296,7 +306,7 @@ index aae11fd..68be7a7 100644
  			<fill color="%background_color%">
  				<condition var1="tw_busy" var2="1"/>
  				<placement x="0" y="%navbar_y%" w="%screen_width%" h="%navbar_height%"/>
-@@ -726,6 +705,12 @@
+@@ -726,6 +706,12 @@
  		</template>
  		<template name="page_without_console_navbar">
  			<background color="%background_color%"/>
@@ -309,7 +319,7 @@ index aae11fd..68be7a7 100644
  			<image>
  				<condition var1="tw_busy" var2="1"/>
  				<image resource="logo"/>
-@@ -806,6 +791,12 @@
+@@ -806,6 +792,12 @@
  		</template>
  		<template name="page_without_logo">
  			<background color="%background_color%"/>
@@ -322,7 +332,7 @@ index aae11fd..68be7a7 100644
  			<fill color="%text_fail_color%">
  				<condition var1="tw_simulate_actions" var2="1"/>
  				<placement x="0" y="0" w="%screen_width%" h="%status_height%"/>
-@@ -909,6 +900,12 @@
+@@ -909,6 +901,12 @@
  		</template>
  		<template name="page_terminal">
  			<background color="%background_color%"/>
@@ -335,7 +345,7 @@ index aae11fd..68be7a7 100644
  			<fill color="%background_color%">
  				<condition var1="tw_simulate_actions" var2="0"/>
  				<placement x="0" y="0" w="%screen_width%" h="%status_height%"/>
-@@ -977,6 +974,12 @@
+@@ -977,6 +975,12 @@
  		</template>
  		<template name="about">
  			<background color="%theme_color%"/>
@@ -348,7 +358,7 @@ index aae11fd..68be7a7 100644
  			<fill color="%theme_color%">
  				<placement x="3" y="3" w="1074" h="1757"/>
  			</fill>
-@@ -1587,7 +1590,7 @@
+@@ -1587,7 +1591,7 @@
  				<keylabel key="0:k:103" text="^" resource="kb_arrow_up"/>
  				<keylabel key="0:k:106" text="&gt;" resource="kb_arrow_right"/>
  				<highlight color="%highlight_color%"/>

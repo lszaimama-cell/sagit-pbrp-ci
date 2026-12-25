@@ -130,6 +130,7 @@ jobs:
           # dual-tone dock button background + terminal icon
           cp "$GITHUB_WORKSPACE/assets/main_button_back2_dual.png" bootable/recovery/gui/theme/portrait_hdpi/images/
           cp "$GITHUB_WORKSPACE/assets/main_button_black_dual.png" bootable/recovery/gui/theme/portrait_hdpi/images/
+          cp "$GITHUB_WORKSPACE/assets/main_button_half_height_dual.png" bootable/recovery/gui/theme/portrait_hdpi/images/
           cp "$GITHUB_WORKSPACE/assets/terminal.png" bootable/recovery/gui/theme/portrait_hdpi/images/
 
       - name: Build recoveryimage
