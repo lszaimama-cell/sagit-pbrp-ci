@@ -1,8 +1,21 @@
 diff --git a/gui/theme/common/portrait.xml b/gui/theme/common/portrait.xml
-index 46749fe..27f35bb 100644
+index 46749fe..bf04d2b 100644
 --- a/gui/theme/common/portrait.xml
 +++ b/gui/theme/common/portrait.xml
-@@ -144,6 +144,11 @@
+@@ -111,6 +111,12 @@
+ 			<image resource="main_button_black"/>
+ 		</style>
+ 
++		<style name="main_button_black_dual">
++			<highlight color="%highlight_color%"/>
++			<font resource="font_pb" color="%text_main_button_color%" />
++			<image resource="main_button_black_dual"/>
++		</style>
++
+ 		<style name="main_button_black_ad">
+ 			<highlight color="%highlight_color%"/>
+ 			<font resource="font_pb" color="%text_button_color%" />
+@@ -144,6 +150,11 @@
  			<image resource="main_button_back2"/>
  		</style>
  
@@ -14,7 +27,57 @@ index 46749fe..27f35bb 100644
  		<style name="main_button_specials_icon">
  			<highlight color="%highlight_color%"/>
  			<font resource="font_pb" color="%text_button_color%"/>
-@@ -440,55 +445,60 @@
+@@ -393,7 +404,7 @@
+ 				<action function="page">settings</action>
+ 			</button>
+ 
+-			<button style="main_button_black">
++			<button style="main_button_black_dual">
+ 				<placement x="%indent_button%" y="%row2_y%" textplacementmain="1"/>
+ 				<icon resource="main_button_install"/>
+ 				<text>{@install_btn=Install}</text>
+@@ -404,35 +415,35 @@
+ 				</actions>
+ 			</button>
+ 
+-			<button style="main_button_black">
++			<button style="main_button_black_dual">
+ 				<placement x="%main_button_space%" y="%row2_y%" textplacementmain="1"/>
+ 				<icon resource="main_button_wipe"/>
+ 				<text>{@wipe_btn=Wipe}</text>
+ 				<action function="page">wipe</action>
+ 			</button>
+ 
+-			<button style="main_button_black">
++			<button style="main_button_black_dual">
+ 				<placement x="%indent_button%" y="%row7a_y%" textplacementmain="1"/>
+ 				<icon resource="main_button_backup"/>
+ 				<text>{@backup_btn=Backup}</text>
+ 				<action function="page">backup</action>
+ 			</button>
+ 
+-			<button style="main_button_black">
++			<button style="main_button_black_dual">
+ 				<placement x="%main_button_space%" y="%row7a_y%" textplacementmain="1"/>
+ 				<icon resource="main_button_restore"/>
+ 				<text>{@restore_btn=Restore}</text>
+ 				<action function="page">restore</action>
+ 			</button>
+ 
+-			<button style="main_button_black">
++			<button style="main_button_black_dual">
+ 				<placement x="%indent_button%" y="%row13_y%" textplacementmain="1"/>
+ 				<icon resource="main_button_mount"/>
+ 				<text>{@mount_btn=Mount}</text>
+ 				<action function="page">mount</action>
+ 			</button>
+ 
+-			<button style="main_button_black">
++			<button style="main_button_black_dual">
+ 				<placement x="%main_button_space%" y="%row13_y%" textplacementmain="1"/>
+ 				<icon resource="main_button_advanced"/>
+ 				<text>{@advanced_btn=Advanced}</text>
+@@ -440,55 +451,60 @@
  			</button>
  			
  			<!--specialdetails-->
@@ -110,19 +173,20 @@ index 46749fe..27f35bb 100644
  
  			<!-- Button's Description-->
 diff --git a/gui/theme/portrait_hdpi/ui.xml b/gui/theme/portrait_hdpi/ui.xml
-index aae11fd..ba9bfbe 100644
+index aae11fd..68be7a7 100644
 --- a/gui/theme/portrait_hdpi/ui.xml
 +++ b/gui/theme/portrait_hdpi/ui.xml
-@@ -128,6 +128,8 @@
+@@ -128,6 +128,9 @@
  		<image name="main_button_special" filename="main_button_special" retainaspect="1"/>
  		<image name="main_button_back" filename="main_button_back" retainaspect="1"/>
  		<image name="main_button_back2" filename="main_button_back2" retainaspect="1"/>
 +		<image name="main_button_back2_dual" filename="main_button_back2_dual" retainaspect="1"/>
++		<image name="main_button_black_dual" filename="main_button_black_dual" retainaspect="1"/>
 +		<image name="terminal" filename="terminal" retainaspect="1"/>
  		<image name="main_button_themes" filename="main_button_themes" retainaspect="1"/>
  		<image name="button_torch_on" filename="button_torch_on" retainaspect="1"/>
  		<image name="button_torch_off" filename="button_torch_off" retainaspect="1"/>
-@@ -409,29 +411,30 @@
+@@ -409,29 +412,30 @@
  		<variable name="background_color2" value="#111112"/>
  		<variable name="theme_color" value="#010100"/>
  		<variable name="front_color" value="#010100"/>
@@ -130,8 +194,8 @@ index aae11fd..ba9bfbe 100644
 -	    <variable name="accent_color2" value="#555555"/>
 -		<variable name="accent_color_semitransparent" value="#0090CA30"/>
 +		<variable name="accent_color" value="#72A1BF"/>
-+		<variable name="accent_color_dark" value="#4C7F9D"/>
-+	    <variable name="accent_color2" value="#4C7F9D"/>
++		<variable name="accent_color_dark" value="#5A8FAE"/>
++	    <variable name="accent_color2" value="#5A8FAE"/>
 +		<variable name="accent_color_semitransparent" value="#72A1BF30"/>
  		<variable name="text_color" value="#FFFFFF"/>
 -		<variable name="sub_header_color" value="#A3A3A3" />
@@ -144,9 +208,9 @@ index aae11fd..ba9bfbe 100644
 -		<variable name="highlight_color" value="#14141480"/>
 -		<variable name="highlight_color_subbutton" value="#19181880"/>
 -		<variable name="caps_highlight_color" value="#22222280"/>
-+		<variable name="highlight_color" value="#4C7F9D80"/>
-+		<variable name="highlight_color_subbutton" value="#4C7F9D80"/>
-+		<variable name="caps_highlight_color" value="#4C7F9D80"/>
++		<variable name="highlight_color" value="#5A8FAE80"/>
++		<variable name="highlight_color_subbutton" value="#5A8FAE80"/>
++		<variable name="caps_highlight_color" value="#5A8FAE80"/>
  		<variable name="transparent" value="#00000000"/>
  		<variable name="mid_transparent" value="#00000021"/>
  		<variable name="semi_transparent" value="#00000099"/>
@@ -158,11 +222,11 @@ index aae11fd..ba9bfbe 100644
  		<variable name="fileselector_linecolor" value="#000000"/>
  		<variable name="fileselector_linecolor2" value="#FFFFFF"/>
 -		<variable name="fileselector_highlight_color" value="#555555"/>
-+		<variable name="fileselector_highlight_color" value="#4C7F9D80"/>
++		<variable name="fileselector_highlight_color" value="#5A8FAE80"/>
  		<variable name="fileselector_separatorheight" value="2"/>
  		<variable name="fileselector_spacing" value="0"/>
  		<variable name="fileselector_install_height" value="1410"/>
-@@ -494,6 +497,12 @@
+@@ -494,6 +498,12 @@
  	<templates>
  		<template name="page">
  			<background color="%background_color%"/>
@@ -175,7 +239,7 @@ index aae11fd..ba9bfbe 100644
  			<image>
  				<condition var1="tw_busy" var2="1"/>
  				<image resource="logo"/>
-@@ -609,6 +618,12 @@
+@@ -609,6 +619,12 @@
  		</template>
  		<template name="page_without_navbar">
  			<background color="%background_color%"/>
@@ -188,7 +252,7 @@ index aae11fd..ba9bfbe 100644
  			<image>
  				<condition var1="tw_busy" var2="1"/>
  				<image resource="logo"/>
-@@ -666,43 +681,6 @@
+@@ -666,43 +682,6 @@
  				<placement x="%indent_right%" y="%row1_header_y%" placement="1"/>
  				<text>%tw_battery%</text>
  			</text>
@@ -232,7 +296,7 @@ index aae11fd..ba9bfbe 100644
  			<fill color="%background_color%">
  				<condition var1="tw_busy" var2="1"/>
  				<placement x="0" y="%navbar_y%" w="%screen_width%" h="%navbar_height%"/>
-@@ -726,6 +704,12 @@
+@@ -726,6 +705,12 @@
  		</template>
  		<template name="page_without_console_navbar">
  			<background color="%background_color%"/>
@@ -245,7 +309,7 @@ index aae11fd..ba9bfbe 100644
  			<image>
  				<condition var1="tw_busy" var2="1"/>
  				<image resource="logo"/>
-@@ -806,6 +790,12 @@
+@@ -806,6 +791,12 @@
  		</template>
  		<template name="page_without_logo">
  			<background color="%background_color%"/>
@@ -258,7 +322,7 @@ index aae11fd..ba9bfbe 100644
  			<fill color="%text_fail_color%">
  				<condition var1="tw_simulate_actions" var2="1"/>
  				<placement x="0" y="0" w="%screen_width%" h="%status_height%"/>
-@@ -909,6 +899,12 @@
+@@ -909,6 +900,12 @@
  		</template>
  		<template name="page_terminal">
  			<background color="%background_color%"/>
@@ -271,7 +335,7 @@ index aae11fd..ba9bfbe 100644
  			<fill color="%background_color%">
  				<condition var1="tw_simulate_actions" var2="0"/>
  				<placement x="0" y="0" w="%screen_width%" h="%status_height%"/>
-@@ -977,6 +973,12 @@
+@@ -977,6 +974,12 @@
  		</template>
  		<template name="about">
  			<background color="%theme_color%"/>
@@ -284,7 +348,7 @@ index aae11fd..ba9bfbe 100644
  			<fill color="%theme_color%">
  				<placement x="3" y="3" w="1074" h="1757"/>
  			</fill>
-@@ -1587,7 +1589,7 @@
+@@ -1587,7 +1590,7 @@
  				<keylabel key="0:k:103" text="^" resource="kb_arrow_up"/>
  				<keylabel key="0:k:106" text="&gt;" resource="kb_arrow_right"/>
  				<highlight color="%highlight_color%"/>
