@@ -192,18 +192,9 @@ index 46749fe..a302b10 100644
  				<text>%tw_zip_location%</text>
  			</text>
 diff --git a/gui/theme/portrait_hdpi/ui.xml b/gui/theme/portrait_hdpi/ui.xml
-index aae11fd..51badb8 100644
+index aae11fd..532cc59 100644
 --- a/gui/theme/portrait_hdpi/ui.xml
 +++ b/gui/theme/portrait_hdpi/ui.xml
-@@ -28,7 +28,7 @@
- 		<font name="font_roboto" filename="Roboto_Medium.ttf" size="45"/>
- 		<font name="font_n" filename="pb.ttf" size="20"/>
- 		<font name="font_o" filename="pb.ttf" size="30"/>
--		<font name="chin" filename="DroidSansFallback.ttf" size="30"/>
-+		<font name="chin" filename="NotoSansSC-Regular.otf" size="30"/>
- 		<font name="ja" filename="NotoSansCJKjp-Regular.ttf" size="30"/>
- 		<font name="ko" filename="RoboNoto-Medium.ttf" size="30"/>
- 		<font name="eng" filename="pb.ttf" size="30"/>
 @@ -128,6 +128,10 @@
  		<image name="main_button_special" filename="main_button_special" retainaspect="1"/>
  		<image name="main_button_back" filename="main_button_back" retainaspect="1"/>

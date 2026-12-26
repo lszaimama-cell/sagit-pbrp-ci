@@ -19,15 +19,14 @@ TWRP 3.7.1_12 / android-12.1），复用 [sagit-twrp-ci](https://github.com/lsza
   手电筒、自定义、终端
 - 简体中文：补全 `zh_CN.xml` 缺失的 220 条翻译；分区名（System / Vendor / Boot / Cache /
   Data / Recovery / Android Secure / Dalvik / SD-EXT / Adopted Data）保持英文不翻译；
-  中文字体缩放从 100 调到 90，缓解文字拥挤
+  中文字体使用 `DroidSansFallback.ttf`，缩放 90
 - 全部小图标按钮改用大按钮同款 `#5A8FAE` 纯色背景（无描边）：底部返回/主页/控制台导航键
   （`back.png` / `home.png` / `console_button.png` / `kb_show.png` / `kb_hide.png`）、
   工具页和安装队列按钮（`main_button_tools` / `main_button_install_page` /
   `main_button_install_done`）、筛选/FAB 按钮（`install_filter_FAB` / `fab_selectfolder`）、
   手电按钮、排序/图案卡片按钮以及通用半高按钮
 - 版本串 `PB_BUILD` / `TW_VERSION_STR` 为 `4.0-Rosemary`，主页显示 `PBRP-4.0-Rosemary`
-- 字体：简体中文改用 `NotoSansSC-Regular.otf`（Noto Sans SC 静态字重，GB2312+常用符号子集），
-  字重 400、字号缩放 90
+- 字体：保持 PBRP 自带 `DroidSansFallback.ttf`（中文缩放 90）；试过 Noto Sans SC OTF 后回退，避免字体兼容问题
 - 列表行距：`fileselector_spacing=14`、`partitionlist_spacing=12`，文件选择/分区列表更宽松
 - 安装页：当前路径文字改用 `font_m` 样式（更小、颜色 `#DCEAF2`），避免长路径与标题挤在一起
 - 截图组合键：`gui/gui.cpp` 在每次新按下按键（ev.value==1）时清除 `mime` 长按状态，
@@ -53,7 +52,7 @@ PBRP 专用补丁（`pbrp-patches/`）：
   `/etc/recovery.fstab`（vold 的 `fs_mgr::ReadDefaultFstab()` 读这个文件）
 - `0003-theme-dual-tone.patch`：双色调主题（含大按钮背景）、主页 8 图标栏、其它页面顶部 72+8 色带
 - `0004-variables-version-rosemary.patch`：版本 `4.0-Rosemary`
-- `0005-zh_CN-translations.patch`：补全简体中文（分区名保持英文、Noto Sans SC 字体、缩放 90）
+- `0005-zh_CN-translations.patch`：补全简体中文（分区名保持英文、DroidSansFallback 字体、缩放 90）
 
 ## 构建
 
