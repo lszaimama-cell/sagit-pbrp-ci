@@ -1,0 +1,24 @@
+diff --git a/gui/gui.cpp b/gui/gui.cpp
+index a43ee6e..11f4136 100644
+--- a/gui/gui.cpp
++++ b/gui/gui.cpp
+@@ -348,6 +348,11 @@ void InputHandler::process_EV_KEY(input_event& ev)
+ 			return;
+ 		}
+ #endif
++		// A fresh key press starts a new chord. Clear any long-press state so
++		// combinations like power+voldown still match their normal key actions
++		// even if a previous key was held for more than 500 ms.
++		if (ev.value == 1)
++			mime = 0;
+ 		if (kb->KeyDown(ev.code) >= 0) {
+ 			key_status = KS_KEY_PRESSED;
+ 			touch_status = TS_NONE;
+@@ -362,6 +367,7 @@ void InputHandler::process_EV_KEY(input_event& ev)
+ 			kb->KeyUp(ev.code);
+ 		key_status = KS_NONE;
+ 		touch_status = TS_NONE;
++		mime = 0;
+ #ifdef TW_USE_KEY_CODE_TOUCH_SYNC
+ 		if (ev.code == TW_USE_KEY_CODE_TOUCH_SYNC) {
+ 			LOGEVENT("key code %i key release == touch release %i %i\n", TW_USE_KEY_CODE_TOUCH_SYNC, x, y);

@@ -1,5 +1,5 @@
 diff --git a/gui/theme/common/portrait.xml b/gui/theme/common/portrait.xml
-index 46749fe..dc0cfb5 100644
+index 46749fe..a302b10 100644
 --- a/gui/theme/common/portrait.xml
 +++ b/gui/theme/common/portrait.xml
 @@ -111,6 +111,12 @@
@@ -181,10 +181,29 @@ index 46749fe..dc0cfb5 100644
  			<!--END-->
  
  			<!-- Button's Description-->
+@@ -605,7 +621,8 @@
+ 				<text>{@install_zip_hdr=Install Package}</text>
+ 			</text>
+ 
+-			<text style="text_header">
++			<text>
++				<font resource="font_m" color="#DCEAF2"/>
+ 				<placement x="%col1_x_header%" y="%row4_header_y%"/>
+ 				<text>%tw_zip_location%</text>
+ 			</text>
 diff --git a/gui/theme/portrait_hdpi/ui.xml b/gui/theme/portrait_hdpi/ui.xml
-index aae11fd..a3be089 100644
+index aae11fd..51badb8 100644
 --- a/gui/theme/portrait_hdpi/ui.xml
 +++ b/gui/theme/portrait_hdpi/ui.xml
+@@ -28,7 +28,7 @@
+ 		<font name="font_roboto" filename="Roboto_Medium.ttf" size="45"/>
+ 		<font name="font_n" filename="pb.ttf" size="20"/>
+ 		<font name="font_o" filename="pb.ttf" size="30"/>
+-		<font name="chin" filename="DroidSansFallback.ttf" size="30"/>
++		<font name="chin" filename="NotoSansSC-Regular.otf" size="30"/>
+ 		<font name="ja" filename="NotoSansCJKjp-Regular.ttf" size="30"/>
+ 		<font name="ko" filename="RoboNoto-Medium.ttf" size="30"/>
+ 		<font name="eng" filename="pb.ttf" size="30"/>
 @@ -128,6 +128,10 @@
  		<image name="main_button_special" filename="main_button_special" retainaspect="1"/>
  		<image name="main_button_back" filename="main_button_back" retainaspect="1"/>
@@ -196,7 +215,7 @@ index aae11fd..a3be089 100644
  		<image name="main_button_themes" filename="main_button_themes" retainaspect="1"/>
  		<image name="button_torch_on" filename="button_torch_on" retainaspect="1"/>
  		<image name="button_torch_off" filename="button_torch_off" retainaspect="1"/>
-@@ -409,29 +413,30 @@
+@@ -409,35 +413,36 @@
  		<variable name="background_color2" value="#111112"/>
  		<variable name="theme_color" value="#010100"/>
  		<variable name="front_color" value="#010100"/>
@@ -234,8 +253,16 @@ index aae11fd..a3be089 100644
 -		<variable name="fileselector_highlight_color" value="#555555"/>
 +		<variable name="fileselector_highlight_color" value="#5A8FAE80"/>
  		<variable name="fileselector_separatorheight" value="2"/>
- 		<variable name="fileselector_spacing" value="0"/>
+-		<variable name="fileselector_spacing" value="0"/>
++		<variable name="fileselector_spacing" value="14"/>
  		<variable name="fileselector_install_height" value="1410"/>
+ 		<variable name="fileselector_repack_height" value="1280"/>
+ 		<variable name="fileselector_filemanager_height" value="1376"/>
+-		<variable name="partitionlist_spacing" value="0"/>
++		<variable name="partitionlist_spacing" value="12"/>
+ 		<variable name="partitionlist_storage_height" value="544"/>
+ 		<variable name="partitionlist_flashimage_height" value="544"/>
+ 		<variable name="partitionlist_wipe_height" value="1088"/>
 @@ -494,6 +499,12 @@
  	<templates>
  		<template name="page">

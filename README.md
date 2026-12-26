@@ -26,6 +26,12 @@ TWRP 3.7.1_12 / android-12.1），复用 [sagit-twrp-ci](https://github.com/lsza
   `main_button_install_done`）、筛选/FAB 按钮（`install_filter_FAB` / `fab_selectfolder`）、
   手电按钮、排序/图案卡片按钮以及通用半高按钮
 - 版本串 `PB_BUILD` / `TW_VERSION_STR` 为 `4.0-Rosemary`，主页显示 `PBRP-4.0-Rosemary`
+- 字体：简体中文改用 `NotoSansSC-Regular.otf`（Noto Sans SC 静态字重，GB2312+常用符号子集），
+  字重 400、字号缩放 90
+- 列表行距：`fileselector_spacing=14`、`partitionlist_spacing=12`，文件选择/分区列表更宽松
+- 安装页：当前路径文字改用 `font_m` 样式（更小、颜色 `#DCEAF2`），避免长路径与标题挤在一起
+- 截图组合键：`gui/gui.cpp` 在每次新按下按键（ev.value==1）时清除 `mime` 长按状态，
+  避免按住过音量键后 `power+voldown` 被当成 hkey 而无法触发截图（不添加导航键行为）
 - 其余与 TWRP 版一致：4.19.325 内核、Android 16/17 动态 fstab、FBE 解密补丁、
   `TW_DEFAULT_LANGUAGE := zh_CN`、电池节点 `/sys/class/power_supply/battery`
 
@@ -47,7 +53,7 @@ PBRP 专用补丁（`pbrp-patches/`）：
   `/etc/recovery.fstab`（vold 的 `fs_mgr::ReadDefaultFstab()` 读这个文件）
 - `0003-theme-dual-tone.patch`：双色调主题（含大按钮背景）、主页 8 图标栏、其它页面顶部 72+8 色带
 - `0004-variables-version-rosemary.patch`：版本 `4.0-Rosemary`
-- `0005-zh_CN-translations.patch`：补全简体中文（分区名保持英文、字体缩放 90）
+- `0005-zh_CN-translations.patch`：补全简体中文（分区名保持英文、Noto Sans SC 字体、缩放 90）
 
 ## 构建
 

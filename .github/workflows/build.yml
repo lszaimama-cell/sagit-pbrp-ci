@@ -130,6 +130,7 @@ jobs:
           # Dual-tone button assets: dock/big/reboot buttons, bottom nav icons,
           # tools/install buttons, filter/FAB and other small icon buttons
           cp "$GITHUB_WORKSPACE"/assets/*.png bootable/recovery/gui/theme/portrait_hdpi/images/
+          cp "$GITHUB_WORKSPACE/assets/NotoSansSC-Regular.otf" bootable/recovery/gui/theme/common/fonts/
 
       - name: Build recoveryimage
         run: |
