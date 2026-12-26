@@ -25,10 +25,6 @@ TWRP 3.7.1_12 / android-12.1），复用 [sagit-twrp-ci](https://github.com/lsza
   工具页和安装队列按钮（`main_button_tools` / `main_button_install_page` /
   `main_button_install_done`）、筛选/FAB 按钮（`install_filter_FAB` / `fab_selectfolder`）、
   手电按钮、排序/图案卡片按钮以及通用半高按钮
-- 物理导航键（非音量键）：小米 6 指纹 Home 键上报 Linux KEY_HOME(102)，映射为
-  KEY_HOMEPAGE(172) 以触发主题的 `<touch key="home"/>`；左侧菜单/最近任务键上报
-  KEY_MENU(139)，按下时打开 PBRP 的侧滑控制台；右侧返回键保持 KEY_BACK(158) 原有行为。
-  音量上/下键不再做焦点环导航（已撤回上一版 0006 补丁）
 - 版本串 `PB_BUILD` / `TW_VERSION_STR` 为 `4.0-Rosemary`，主页显示 `PBRP-4.0-Rosemary`
 - 其余与 TWRP 版一致：4.19.325 内核、Android 16/17 动态 fstab、FBE 解密补丁、
   `TW_DEFAULT_LANGUAGE := zh_CN`、电池节点 `/sys/class/power_supply/battery`
@@ -52,7 +48,6 @@ PBRP 专用补丁（`pbrp-patches/`）：
 - `0003-theme-dual-tone.patch`：双色调主题（含大按钮背景）、主页 8 图标栏、其它页面顶部 72+8 色带
 - `0004-variables-version-rosemary.patch`：版本 `4.0-Rosemary`
 - `0005-zh_CN-translations.patch`：补全简体中文（分区名保持英文、字体缩放 90）
-- `0006-physical-key-navigation.patch`：物理导航键修复（`hardwarekeyboard.cpp`：KEY_HOME→KEY_HOMEPAGE，KEY_MENU 打开控制台）
 
 ## 构建
 
@@ -61,6 +56,5 @@ Actions → `Build PBRP for sagit (Android 16/17 / Linux 4.19)` → Run workflow
 
 ## 已知限制
 
-- 物理导航键进入文件列表/滑块等需要触摸；文件列表页的 Home/Back 行为由主题各页面定义
 - 尚未在真机测试 PBRP 版本；TWRP 版的 PIN 解密已实测
 - 非官方 PBRP 构建，仅供测试
