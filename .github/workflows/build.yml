@@ -127,11 +127,9 @@ jobs:
           cp "$SRC/splash/splashlogo.png" bootable/recovery/gui/theme/portrait_hdpi/images/splashteamwin.png
           # splash credit line under the logo
           sed -i 's/Design by @AlexBesida/Design by Rosemary/' bootable/recovery/gui/theme/portrait_hdpi/splash.xml
-          # dual-tone dock button background + terminal icon
-          cp "$GITHUB_WORKSPACE/assets/main_button_back2_dual.png" bootable/recovery/gui/theme/portrait_hdpi/images/
-          cp "$GITHUB_WORKSPACE/assets/main_button_black_dual.png" bootable/recovery/gui/theme/portrait_hdpi/images/
-          cp "$GITHUB_WORKSPACE/assets/main_button_half_height_dual.png" bootable/recovery/gui/theme/portrait_hdpi/images/
-          cp "$GITHUB_WORKSPACE/assets/terminal.png" bootable/recovery/gui/theme/portrait_hdpi/images/
+          # Dual-tone button assets: dock/big/reboot buttons, bottom nav icons,
+          # tools/install buttons, filter/FAB and other small icon buttons
+          cp "$GITHUB_WORKSPACE"/assets/*.png bootable/recovery/gui/theme/portrait_hdpi/images/
 
       - name: Build recoveryimage
         run: |
